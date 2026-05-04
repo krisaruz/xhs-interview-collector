@@ -1,0 +1,14 @@
+{
+  "note_id": "demo_note_002",
+  "title": "测试开发面试八股文整理｜自动化+性能+CI/CD",
+  "content": "整理了一些测开高频面试题，希望对大家有帮助！\n\n一、自动化测试\nQ: 如何设计自动化测试框架的分层架构？\nA: 分为测试层（用例编写）、业务层（业务逻辑封装）、工具层（通用工具方法）、数据层（测试数据管理）。\n\nQ: Selenium和Playwright的区别和选型？\nA: Playwright支持多浏览器、自动等待、更好的网络拦截能力，新项目推荐Playwright。Selenium生态更成熟，老项目维护用。\n\n二、性能测试\nQ: 如何设计一个压测方案？\nA: 1.确定压测目标（TPS/响应时间/错误率）2.准备压测环境 3.设计压测场景（基准/容量/稳定性/峰值）4.执行并监控 5.分析瓶颈 6.输出报告。\n\nQ: JMeter和Locust的对比？\nA: JMeter GUI友好适合非开发人员，Locust用Python编写灵活度高，分布式能力更强。\n\n三、CI/CD\nQ: 如何在CI/CD中集成自动化测试？\nA: 代码提交触发单元测试→构建成功后跑集成测试→部署到测试环境跑E2E→通过后自动部署。用Jenkins/GitLab CI/GitHub Actions都可以。\n\n#测试开发 #面试 #自动化测试",
+  "author": "测开小王",
+  "likes": 567,
+  "url": "https://www.xiaohongshu.com/explore/demo_note_002",
+  "images": [],
+  "comments": [
+    "收藏了！明天面试正好用到",
+    "Locust那个解答可以再详细一些",
+    "补充：还会问到Mock和Stub的区别"
+  ]
+}

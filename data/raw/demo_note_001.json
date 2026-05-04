@@ -1,0 +1,14 @@
+{
+  "note_id": "demo_note_001",
+  "title": "小红书AI Agent开发一面面经分享",
+  "content": "刚面完小红书AI Agent开发岗，分享一下面试题：\n\n1. 请解释一下什么是Agent的规划-执行-反思链路？\n答：规划阶段把目标拆成可执行步骤，标出工具需求和终止条件。执行阶段严格按步骤推进，记录中间状态。反思阶段基于执行轨迹检查目标是否完成，设置明确预算避免无限循环。\n\n2. 多Agent vs 单Agent的设计取舍？\n多Agent的价值在于把复杂任务的角色分工显式化，避免单Agent在长链路任务中的上下文污染和错误放大。但多Agent会引入通信成本和状态同步复杂度。\n\n3. MCP、Function Calling、Skills、Agent之间的关系？\nMCP是标准化工具接入协议，Function Calling是模型结构化调用意图的接口，Skills是封装好的可复用能力单元，Agent是围绕目标进行规划、调用、反馈的调度主体。\n\n4. 如何设计Agent的记忆分层？\n分为短期工作记忆（当前任务中间状态）、长期用户记忆（用户偏好）、外部事实记忆（知识库）。\n\n5. RAG和Agentic RAG的区别？\n传统RAG是固定链路：改写query→召回→重排→生成。Agentic RAG会根据中间结果动态决策是否继续检索。\n\n#面试 #agent开发 #小红书",
+  "author": "AI求职日记",
+  "likes": 342,
+  "url": "https://www.xiaohongshu.com/explore/demo_note_001",
+  "images": [],
+  "comments": [
+    "太有用了！请问还有二面吗？",
+    "记忆分层那个回答很棒",
+    "补充一下，HyDE原理也被问到了"
+  ]
+}

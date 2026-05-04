@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Data (本地数据不上传)
+data/xhs_interview.db
+data/images/
+data/raw/*.json
+!data/raw/demo_note_001.json
+!data/raw/demo_note_002.json
+
+# Output
+output/
+output_test/
+
+# Test DB
+data/test_*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+*.env
+
+# Secrets (确保 API key 不泄露)
+config.local.yaml

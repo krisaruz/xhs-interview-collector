@@ -1,0 +1,116 @@
+# 小红书面试题采集配置
+
+# 搜索关键词列表 — 按优先级分组
+# 优先级: AI测试开发 > 产品经理 > Agent开发 > 普通测试
+keywords:
+  # P0: AI测试开发
+  - "AI测试开发 面试"
+  - "AI测开 面经"
+  - "AI测试 社招"
+  - "大模型测试 面试题"
+  - "LLM测试 面经"
+  - "算法测试开发 面试"
+  # P1: 产品经理
+  - "AI产品经理 面试"
+  - "AI产品经理 面经"
+  - "AIGC产品 面试题"
+  - "大模型产品经理 面经"
+  - "产品经理 社招 面经"
+  # P2: Agent开发
+  - "agent开发 面试"
+  - "agent开发 社招"
+  - "agent面经"
+  - "LLM开发 面试"
+  - "RAG面试题"
+  - "大模型 面经"
+  - "大模型 社招"
+  # P3: 普通测试
+  - "测试开发 面试题"
+  - "测试开发 社招 面经"
+  - "自动化测试 面试"
+  - "性能测试 面试题"
+  - "测试工程师 社招"
+
+# 分类优先级排序 (数字越小越优先)
+category_priority:
+  "AI测试开发": 0
+  "测试开发": 1
+  "产品经理": 2
+  "agent开发": 3
+  "后端": 4
+  "大模型/LLM": 5
+  "RAG": 6
+  "系统设计": 7
+  "算法": 8
+  "编程题": 9
+  "前端": 10
+  "NLP": 11
+  "机器学习": 12
+  "数据结构": 13
+  "综合/HR": 14
+  "其他": 99
+
+# 采集过滤 — 排除实习和校招相关帖子
+exclude_keywords:
+  - "实习"
+  - "校招"
+  - "应届"
+  - "秋招"
+  - "春招"
+  - "暑期"
+  - "日常实习"
+  - "实习生"
+  - "校园招聘"
+
+# 采集配置
+collection:
+  max_notes_per_keyword: 20
+  search_interval_min: 3
+  search_interval_max: 10
+  daily_limit: 200
+  download_images: true
+
+# MCP 配置（xiaohongshu-crawler）
+mcp:
+  mode: "stdio"
+  command: "python"
+  args: ["-m", "xhs_crawler.mcp_server"]
+  sse_url: "http://localhost:8000/sse"
+
+# LLM 配置
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  api_key: ""           # 留空则从 OPENAI_API_KEY 环境变量读取
+  base_url: ""          # 自定义 API 地址
+  max_tokens: 4096
+  temperature: 0.1
+  solver_model: ""      # 解题用的模型，留空则与 model 相同
+
+# OCR 配置
+ocr:
+  use_gpu: false
+
+# 去重配置
+dedup:
+  similarity_threshold: 0.85
+
+# 每日推送配置
+daily_push:
+  count: 5                # 每天推送几道题
+  feishu_webhook: ""      # 飞书机器人 webhook 地址，留空则不推送
+  push_hour: 8            # 每天几点推送
+  push_minute: 30
+
+# 调度配置
+scheduler:
+  collect_hour: 2         # 每天几点采集
+  collect_minute: 0
+  enabled: false
+
+# 数据存储路径
+paths:
+  database: "data/xhs_interview.db"
+  images_dir: "data/images"
+  raw_dir: "data/raw"
+  output_dir: "output"
